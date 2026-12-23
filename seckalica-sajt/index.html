@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="sr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROVERENO — 16-u-1 Multifunkcionalna seckalica za povrće</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind Config for Custom Colors matching the Logo -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f1115',
+                            card: '#161920',
+                            border: '#232833',
+                            orange: '#ff6b00',
+                            orangeHover: '#e66000',
+                            cyan: '#00e5ff',
+                            cyanDim: '#00b8cc',
+                        }
+                    },
+                    boxShadow: {
+                        'glow-orange': '0 0 25px rgba(255, 107, 0, 0.35)',
+                        'glow-cyan': '0 0 25px rgba(0, 229, 255, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f1115;
+            color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Subtle animated gradient background glow */
+        .hero-glow {
+            background: radial-gradient(circle at 75% 35%, rgba(0, 229, 255, 0.12) 0%, rgba(255, 85, 0, 0.08) 35%, rgba(15, 17, 21, 0) 70%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-orange selection:text-white">
+
+    <!-- 1) Navigacija -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-brand-dark/85 border-b border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo & Name (Bez imena) -->
+            <a href="#" class="flex items-center gap-3 group">
+                <!-- Inline SVG matching the user's hexagonal orange/cyan check logo -->
+                <div class="w-10 h-10 rounded-full bg-[#13151a] flex items-center justify-center border border-brand-border group-hover:border-brand-cyan transition-colors shadow-glow-cyan">
+                    <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="32" cy="32" r="28" stroke="#ff5500" stroke-width="2.5"/>
+                        <circle cx="32" cy="32" r="23.5" stroke="#00e5ff" stroke-width="2"/>
+                        <path d="M22 24L32 18L42 24V38L32 44L22 38V24Z" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M26 32.5L30.5 37L40 26.5" stroke="#ff5500" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="font-extrabold text-lg sm:text-xl tracking-wider text-white">
+                    PROVERENO<span class="text-brand-orange">.</span>
+                </span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                <a href="#karakteristike" class="hover:text-brand-cyan transition-colors">Karakteristike</a>
+                <a href="#set" class="hover:text-brand-cyan transition-colors">Šta je u setu</a>
+                <a href="#recenzije" class="hover:text-brand-cyan transition-colors">Recenzije</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <a href="#porudzbina" class="inline-flex items-center justify-center px-4 sm:px-5 py-2.5 text-sm font-bold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-xl transition-all shadow-glow-orange active:scale-95">
+                Poruči odmah
+            </a>
+        </div>
+    </header>
+
+    <!-- 2) Hero Sekcija -->
+    <section class="relative hero-glow pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 border-b border-brand-border/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left Column: Copy & Pricing -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-card border border-brand-border text-xs sm:text-sm font-semibold text-brand-cyan">
+                        <span class="w-2 h-2 rounded-full bg-brand-cyan animate-pulse"></span>
+                        #25 Najprodavaniji kuhinjski dodatak
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.1]">
+                        16-u-1 Multifunkcionalna <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-amber-400">seckalica</span> za povrće
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gray-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Pripremi salatu, čorbu ili prilog za manje od minuta. Kockice, kriške, štapići i rende — bez suza od luka i nereda na radnoj površini.
+                    </p>
+
+                    <!-- Price Box -->
+                    <div class="inline-flex flex-col sm:flex-row items-center gap-4 p-4 sm:p-5 rounded-2xl bg-brand-card border border-brand-border w-full sm:w-auto">
+                        <div class="text-center sm:text-left">
+                            <div class="flex items-center justify-center sm:justify-start gap-2.5">
+                                <span class="text-3xl sm:text-4xl font-black text-white">1.990 RSD</span>
+                                <span class="px-2.5 py-1 text-xs font-extrabold rounded-lg bg-brand-orange/20 text-brand-orange border border-brand-orange/30">
+                                    -43%
+                                </span>
+                            </div>
+                            <div class="text-sm text-gray-400 mt-1">
+                                Redovna cena: <span class="line-through">3.500 RSD</span>
+                            </div>
+                        </div>
+                        <div class="hidden sm:block w-px h-12 bg-brand-border"></div>
+                        <div class="text-xs sm:text-sm text-brand-cyan font-medium bg-brand-cyan/10 border border-brand-cyan/20 px-3.5 py-2 rounded-xl">
+                            🔥 2 komada za <strong class="text-white">3.600 RSD</strong> + besplatna dostava
+                        </div>
+                    </div>
+
+                    <!-- Actions & Mini Trust -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#porudzbina" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-extrabold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-2xl transition-all shadow-glow-orange active:scale-95">
+                            Poruči odmah
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                        </a>
+                        <a href="#set" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-4 text-base font-semibold text-gray-200 bg-brand-card hover:bg-brand-border border border-brand-border rounded-2xl transition-colors">
+                            Pogledaj ceo set
+                        </a>
+                    </div>
+
+                    <!-- Quick Trust Indicators -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-gray-400 pt-2">
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-brand-orange" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <strong class="text-white">4.5/5</strong> (683 prodato)
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-brand-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Dostava za 2+ dana
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-brand-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Plaćanje pouzećem
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Stylized Product Showcase Illustration (Clean SVG + UI) -->
+                <div class="lg:col-span-6">
+                    <div class="relative mx-auto max-w-lg rounded-3xl bg-gradient-to-br from-brand-card to-[#0b0d11] border border-brand-border p-6 sm:p-8 shadow-2xl">
+                        <!-- Top floating tags -->
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-brand-dark border border-brand-border text-xs font-bold text-white">
+                                16 DELOVA U SETU
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-brand-cyan/15 border border-brand-cyan/30 text-xs font-bold text-brand-cyan">
+                                Nerđajući čelik
+                            </span>
+                        </div>
+
+                        <!-- Custom SVG Vector Illustration of the 16-in-1 Vegetable Chopper -->
+                        <div class="w-full aspect-square flex items-center justify-center rounded-2xl bg-[#0d1016] border border-brand-border/70 p-4 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,229,255,0.08),transparent_70%)]"></div>
+                            <svg viewBox="0 0 400 360" class="w-full h-full drop-shadow-2xl relative z-10" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Transparent Storage Container -->
+                                <path d="M90 190 L310 190 L292 295 C290 307 280 315 268 315 L132 315 C120 315 110 307 108 295 Z" fill="#1e293b" fill-opacity="0.7" stroke="#00e5ff" stroke-width="2.5"/>
+                                <!-- Chopped Vegetables Inside -->
+                                <rect x="118" y="255" width="22" height="22" rx="4" fill="#ff5500" opacity="0.9"/>
+                                <rect x="145" y="268" width="18" height="18" rx="4" fill="#ff7a33" opacity="0.85"/>
+                                <rect x="168" y="248" width="20" height="20" rx="4" fill="#22c55e" opacity="0.85"/>
+                                <rect x="195" y="265" width="24" height="20" rx="4" fill="#a855f7" opacity="0.8"/>
+                                <rect x="225" y="252" width="20" height="20" rx="4" fill="#ff5500" opacity="0.9"/>
+                                <rect x="250" y="266" width="22" height="18" rx="4" fill="#22c55e" opacity="0.8"/>
+                                <rect x="135" y="282" width="16" height="16" rx="3" fill="#22c55e" opacity="0.8"/>
+                                <rect x="180" y="284" width="20" height="16" rx="3" fill="#ff5500" opacity="0.9"/>
+                                <rect x="210" y="282" width="18" height="18" rx="3" fill="#facc15" opacity="0.75"/>
+                                <rect x="242" y="285" width="18" height="15" rx="3" fill="#a855f7" opacity="0.8"/>
+
+                                <!-- Base Frame & Handle -->
+                                <path d="M72 185 C72 175 80 168 90 168 L315 168 C325 168 333 175 333 185 L333 195 L72 195 Z" fill="#334155" stroke="#475569" stroke-width="2"/>
+                                <path d="M72 175 L35 175 C24 175 18 183 18 193 C18 203 24 211 35 211 L78 211" fill="none" stroke="#475569" stroke-width="10" stroke-linecap="round"/>
+
+                                <!-- Blade Grid on Base -->
+                                <rect x="120" y="160" width="160" height="12" rx="4" fill="#84cc16"/>
+                                <line x1="145" y1="160" x2="145" y2="172" stroke="#1e293b" stroke-width="2"/>
+                                <line x1="170" y1="160" x2="170" y2="172" stroke="#1e293b" stroke-width="2"/>
+                                <line x1="195" y1="160" x2="195" y2="172" stroke="#1e293b" stroke-width="2"/>
+                                <line x1="220" y1="160" x2="220" y2="172" stroke="#1e293b" stroke-width="2"/>
+                                <line x1="245" y1="160" x2="245" y2="172" stroke="#1e293b" stroke-width="2"/>
+
+                                <!-- Onion sitting on the blade -->
+                                <ellipse cx="200" cy="142" rx="34" ry="26" fill="#9333ea"/>
+                                <ellipse cx="200" cy="142" rx="22" ry="25" fill="#c084fc" opacity="0.35"/>
+                                <path d="M185 120 Q200 110 215 120" stroke="#e9d5ff" stroke-width="2" fill="none"/>
+
+                                <!-- Open Hinged Top Press Lid -->
+                                <g transform="rotate(-38 290 170)">
+                                    <rect x="115" y="128" width="190" height="32" rx="10" fill="#1f2937" stroke="#00e5ff" stroke-width="2"/>
+                                    <!-- Pusher Teeth -->
+                                    <rect x="135" y="158" width="135" height="16" rx="4" fill="#84cc16"/>
+                                    <line x1="150" y1="158" x2="150" y2="174" stroke="#365314" stroke-width="2"/>
+                                    <line x1="165" y1="158" x2="165" y2="174" stroke="#365314" stroke-width="2"/>
+                                    <line x1="180" y1="158" x2="180" y2="174" stroke="#365314" stroke-width="2"/>
+                                    <line x1="195" y1="158" x2="195" y2="174" stroke="#365314" stroke-width="2"/>
+                                    <line x1="210" y1="158" x2="210" y2="174" stroke="#365314" stroke-width="2"/>
+                                    <line x1="225" y1="158" x2="225" y2="174" stroke="#365314" stroke-width="2"/>
+                                    <line x1="240" y1="158" x2="240" y2="174" stroke="#365314" stroke-width="2"/>
+                                    <line x1="255" y1="158" x2="255" y2="174" stroke="#365314" stroke-width="2"/>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Bottom Stats inside Hero Card -->
+                        <div class="grid grid-cols-3 gap-3 mt-4 text-center">
+                            <div class="p-3 rounded-xl bg-brand-dark border border-brand-border">
+                                <div class="text-lg font-black text-brand-orange">16-u-1</div>
+                                <div class="text-[11px] text-gray-400">Kompletan set</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-brand-dark border border-brand-border">
+                                <div class="text-lg font-black text-brand-cyan">2+ dana</div>
+                                <div class="text-[11px] text-gray-400">Brza dostava</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-brand-dark border border-brand-border">
+                                <div class="text-lg font-black text-white">4.5 ★</div>
+                                <div class="text-[11px] text-gray-400">683 kupaca</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3) Sekcija sa karakteristikama -->
+    <section id="karakteristike" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+            <span class="text-brand-cyan font-bold text-sm uppercase tracking-widest">Zašto je svi kupuju</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">
+                Manje vremena uz dasku, više vremena za sebe
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Feature 1 -->
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-orange/60 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-brand-orange/15 text-brand-orange flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">16 dodataka u 1 setu</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">Menjaj sečiva u sekundi i prilagodi seckanje za luk, šargarepu, krompir, krastavac, beli luk ili sir.</p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-cyan/60 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">Brzo seckanje na kockice</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">Jednim pritiskom poklopca dobijaš savršeno jednake kockice, kriške ili rende bez zamaranja ruke.</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-orange/60 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-brand-orange/15 text-brand-orange flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">Posuda za čuvanje</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">Sve iseckano pada direktno u providnu posudu ispod — nema prosipanja po kuhinji i lako se ispira.</p>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-cyan/60 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">Lako pranje i održavanje</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">Uz set dolazi i češljić za čišćenje ostataka sa rešetke, tako da je seckalica spremna za sledeći obrok za par sekundi.</p>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-orange/60 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-brand-orange/15 text-brand-orange flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">Zaštita za prste</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">Držač za povrće čuva prste dok koristiš rende ili sečivo za tanke kriške — bezbedno za svakodnevnu upotrebu.</p>
+            </div>
+
+            <!-- Feature 6 -->
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-cyan/60 transition-colors">
+                <div class="w-12 h-12 rounded-xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">Brza dostava za 2+ dana</h3>
+                <p class="text-sm text-gray-400 leading-relaxed">Šaljemo iz lokalnog magacina direktno na tvoju adresu. Plaćanje tek kada paket stigne.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4) Galerija / Šta sve dolazi u setu -->
+    <section id="set" class="py-16 sm:py-24 bg-[#12151c] border-y border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                <div>
+                    <span class="text-brand-orange font-bold text-sm uppercase tracking-widest">Kompletan sadržaj</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">
+                        Šta sve dobijaš u paketu?
+                    </h2>
+                </div>
+                <p class="text-sm text-gray-400 max-w-md">
+                    Svi nastavci su izrađeni od čvrste plastike bez BPA i oštrih sečiva od nerđajućeg čelika.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Item 1 -->
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-brand-card border border-brand-border">
+                    <div class="w-12 h-12 shrink-0 rounded-xl bg-brand-orange/10 border border-brand-orange/25 flex items-center justify-center text-2xl">
+                        🔪
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white">Sečiva za kockice (2 veličine)</h3>
+                        <p class="text-sm text-gray-400 mt-1">Sitne kockice za luk i salate, i krupnije za krompir, papriku i povrće.</p>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-brand-card border border-brand-border">
+                    <div class="w-12 h-12 shrink-0 rounded-xl bg-brand-cyan/10 border border-brand-cyan/25 flex items-center justify-center text-2xl">
+                        🧀
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white">Rende (krupno i sitno)</h3>
+                        <p class="text-sm text-gray-400 mt-1">Idealno za šargarepu, krastavac, beli luk, đumbir i tvrdi sir.</p>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-brand-card border border-brand-border">
+                    <div class="w-12 h-12 shrink-0 rounded-xl bg-brand-orange/10 border border-brand-orange/25 flex items-center justify-center text-2xl">
+                        🥕
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white">Ljuštilica za povrće</h3>
+                        <p class="text-sm text-gray-400 mt-1">Laka i oštra ručna ljuštilica za krompir, šargarepu i jabuke.</p>
+                    </div>
+                </div>
+                <!-- Item 4 -->
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-brand-card border border-brand-border">
+                    <div class="w-12 h-12 shrink-0 rounded-xl bg-brand-cyan/10 border border-brand-cyan/25 flex items-center justify-center text-2xl">
+                        🥚
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white">Separator za jaja</h3>
+                        <p class="text-sm text-gray-400 mt-1">Praktičan dodatak koji odvaja belance od žumanceta u jednom potezu.</p>
+                    </div>
+                </div>
+                <!-- Item 5 -->
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-brand-card border border-brand-border">
+                    <div class="w-12 h-12 shrink-0 rounded-xl bg-brand-orange/10 border border-brand-orange/25 flex items-center justify-center text-2xl">
+                        🥣
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white">Velika providna posuda</h3>
+                        <p class="text-sm text-gray-400 mt-1">Sakuplja svo iseckano povrće, sa neklizajućim dnom i cediljkom.</p>
+                    </div>
+                </div>
+                <!-- Item 6 -->
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-brand-card border border-brand-border">
+                    <div class="w-12 h-12 shrink-0 rounded-xl bg-brand-cyan/10 border border-brand-cyan/25 flex items-center justify-center text-2xl">
+                        🛡️
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white">Štitnik za prste + češljić</h3>
+                        <p class="text-sm text-gray-400 mt-1">Držač za bezbedno rendanje i alatka za brzo čišćenje rešetki.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5) Recenzije -->
+    <section id="recenzije" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-card border border-brand-border mb-4">
+                <span class="text-brand-orange text-base">★★★★★</span>
+                <span class="text-sm font-bold text-white">4.5 / 5</span>
+                <span class="text-xs text-gray-400">• 683 prodata komada</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+                Utisci kupaca
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Review 1 -->
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border flex flex-col justify-between">
+                <div>
+                    <div class="text-brand-orange text-sm mb-3">★★★★★</div>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        „Realno nisam očekivao da će biti ovako čvrsta za ovu cenu. Luk isecka na kockice za dve sekunde, nema više plakanja po kuhinji.“
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-brand-border flex items-center justify-between text-xs text-gray-400">
+                    <span class="font-semibold text-white">Marko P.</span>
+                    <span>Proverena kupovina</span>
+                </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border flex flex-col justify-between">
+                <div>
+                    <div class="text-brand-orange text-sm mb-3">★★★★★</div>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        „Stiglo za dva dana, sve spakovano uredno. Najviše koristim dodatak za kockice i ljuštilicu. Preporuka za svakoga ko sprema obroke unapred.“
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-brand-border flex items-center justify-between text-xs text-gray-400">
+                    <span class="font-semibold text-white">Jelena S.</span>
+                    <span>Proverena kupovina</span>
+                </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border flex flex-col justify-between">
+                <div>
+                    <div class="text-brand-orange text-sm mb-3">★★★★☆</div>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        „Super stvar za salatu i povrće za supu. Sečiva su baš oštra pa treba paziti kod pranja, ali češljić koji dolazi uz set završava posao.“
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-brand-border flex items-center justify-between text-xs text-gray-400">
+                    <span class="font-semibold text-white">Nikola M.</span>
+                    <span>Proverena kupovina</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6) Brza forma za narudžbinu -->
+    <section id="porudzbina" class="py-16 sm:py-24 bg-[#12151c] border-t border-brand-border">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-brand-card border border-brand-border p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+                <!-- Subtle top accent bar -->
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-orange via-amber-400 to-brand-cyan"></div>
+
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl sm:text-3xl font-black text-white">Izaberi paket i poruči</h2>
+                    <p class="text-sm sm:text-base text-gray-400 mt-2">
+                        Popuni podatke i plaćaj pouzećem kada paket stigne (2+ dana).
+                    </p>
+                </div>
+
+                <form id="orderForm" class="space-y-6">
+                    <!-- Izbor paketa (Kartice) -->
+                    <div class="space-y-3">
+                        <span class="block text-sm font-semibold text-gray-200">Izaberi ponudu:</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="bundleContainer">
+                            <!-- Paket 1 -->
+                            <label class="bundle-card relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl bg-brand-dark border-2 border-brand-orange cursor-pointer transition-all" data-bundle="1">
+                                <input type="radio" name="bundle" value="1" checked class="sr-only">
+                                <div>
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-base font-extrabold text-white">1 komad</span>
+                                        <span class="w-5 h-5 rounded-full border-2 border-brand-orange flex items-center justify-center radio-dot">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-brand-orange"></span>
+                                        </span>
+                                    </div>
+                                    <p class="text-xs text-gray-400">Standardna dostava</p>
+                                </div>
+                                <div class="mt-4 flex items-baseline gap-2">
+                                    <span class="text-2xl font-black text-white">1.990 RSD</span>
+                                    <span class="text-xs text-gray-500 line-through">3.500 RSD</span>
+                                </div>
+                            </label>
+
+                            <!-- Paket 2 -->
+                            <label class="bundle-card relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl bg-brand-dark border-2 border-brand-border hover:border-brand-cyan/60 cursor-pointer transition-all" data-bundle="2">
+                                <input type="radio" name="bundle" value="2" class="sr-only">
+                                <span class="absolute -top-3 right-3 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider rounded-full bg-brand-cyan text-brand-dark shadow-glow-cyan">
+                                    Najbolja ponuda
+                                </span>
+                                <div>
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-base font-extrabold text-white">2 komada</span>
+                                        <span class="w-5 h-5 rounded-full border-2 border-gray-600 flex items-center justify-center radio-dot">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-transparent"></span>
+                                        </span>
+                                    </div>
+                                    <p class="text-xs text-brand-cyan font-semibold">Ušteda 380 RSD + Besplatna dostava</p>
+                                </div>
+                                <div class="mt-4 flex items-baseline gap-2">
+                                    <span class="text-2xl font-black text-white">3.600 RSD</span>
+                                    <span class="text-xs text-gray-500 line-through">7.000 RSD</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="ime" class="block text-sm font-semibold text-gray-200 mb-2">Ime i prezime</label>
+                            <input type="text" id="ime" required placeholder="npr. Petar Petrović"
+                                class="w-full px-4 py-3.5 rounded-xl bg-brand-dark border border-brand-border text-white placeholder-gray-500 focus:outline-none focus:border-brand-cyan transition-colors">
+                        </div>
+                        <div>
+                            <label for="telefon" class="block text-sm font-semibold text-gray-200 mb-2">Broj telefona</label>
+                            <input type="tel" id="telefon" required placeholder="npr. 064 123 4567"
+                                class="w-full px-4 py-3.5 rounded-xl bg-brand-dark border border-brand-border text-white placeholder-gray-500 focus:outline-none focus:border-brand-cyan transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="adresa" class="block text-sm font-semibold text-gray-200 mb-2">Adresa i grad</label>
+                        <input type="text" id="adresa" required placeholder="npr. Kralja Petra 12, Kragujevac"
+                            class="w-full px-4 py-3.5 rounded-xl bg-brand-dark border border-brand-border text-white placeholder-gray-500 focus:outline-none focus:border-brand-cyan transition-colors">
+                    </div>
+
+                    <!-- Rezime ukupnog iznosa -->
+                    <div class="p-4 rounded-xl bg-brand-dark border border-brand-border flex items-center justify-between">
+                        <div>
+                            <div class="text-sm text-gray-400">Ukupno za plaćanje pouzećem:</div>
+                            <div id="shippingNote" class="text-xs text-gray-500 mt-0.5">+ standardna dostava</div>
+                        </div>
+                        <span id="totalPrice" class="text-2xl font-black text-brand-orange">1.990 RSD</span>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-4 mt-2 text-base font-extrabold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-2xl transition-all shadow-glow-orange active:scale-[0.98]">
+                        Potvrdi porudžbinu
+                    </button>
+
+                    <p class="text-center text-xs text-gray-500">
+                        Nema naplate karticom unapred. Sigurna kupovina — plaćanje kuriru pri preuzimanju.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7) FAQ Sekcija -->
+    <section id="faq" class="py-16 sm:py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+            <span class="text-brand-cyan font-bold text-sm uppercase tracking-widest">Česta pitanja</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Sve što treba da znaš pre porudžbine</h2>
+        </div>
+
+        <div class="space-y-4">
+            <details class="group p-5 rounded-2xl bg-brand-card border border-brand-border">
+                <summary class="flex items-center justify-between cursor-pointer font-bold text-white list-none">
+                    <span>Za koliko dana stiže paket?</span>
+                    <span class="text-brand-orange transition-transform group-open:rotate-45 text-xl leading-none">+</span>
+                </summary>
+                <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+                    Šaljemo kurirskom službom iz lokalnog magacina. Paket obično stiže na tvoju adresu za 2 do 4 radna dana.
+                </p>
+            </details>
+
+            <details class="group p-5 rounded-2xl bg-brand-card border border-brand-border">
+                <summary class="flex items-center justify-between cursor-pointer font-bold text-white list-none">
+                    <span>Kako se plaća?</span>
+                    <span class="text-brand-orange transition-transform group-open:rotate-45 text-xl leading-none">+</span>
+                </summary>
+                <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+                    Plaćanje je isključivo pouzećem — dakle plaćaš kuriru gotovinom tek kada paket stigne u tvoje ruke. Za paket od 2 komada (3.600 RSD) dostava je potpuno besplatna.
+                </p>
+            </details>
+
+            <details class="group p-5 rounded-2xl bg-brand-card border border-brand-border">
+                <summary class="flex items-center justify-between cursor-pointer font-bold text-white list-none">
+                    <span>Da li se sečiva lako peru?</span>
+                    <span class="text-brand-orange transition-transform group-open:rotate-45 text-xl leading-none">+</span>
+                </summary>
+                <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+                    Da! Sve se rasklapa za par sekundi i ispira pod mlazom vode, a uz set dobijaš i specijalni češljić za skidanje sitnih ostataka sa rešetke.
+                </p>
+            </details>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-brand-border bg-brand-dark text-center text-sm text-gray-500">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-bold text-gray-300">PROVERENO<span class="text-brand-orange">.</span></span>
+            <span>© 2026 Sva prava zadržana.</span>
+        </div>
+    </footer>
+
+    <!-- Modal za potvrdu porudžbine -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="w-full max-w-md rounded-3xl bg-brand-card border border-brand-cyan/40 p-6 sm:p-8 text-center shadow-2xl">
+            <div class="w-16 h-16 mx-auto rounded-full bg-brand-cyan/15 border border-brand-cyan/30 flex items-center justify-center mb-4">
+                <svg class="w-8 h-8 text-brand-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h3 class="text-2xl font-black text-white">Porudžbina je primljena!</h3>
+            <p class="text-sm text-gray-300 mt-3 leading-relaxed">
+                Hvala, <strong id="modalName" class="text-white"></strong>. Tvoj set (<strong id="modalQty" class="text-brand-orange"></strong>) je zabeležen za slanje na adresu <strong id="modalAddr" class="text-white"></strong>.
+            </p>
+            <div class="mt-4 p-3 rounded-xl bg-brand-dark border border-brand-border text-sm text-gray-300">
+                Iznos za plaćanje pouzećem: <strong id="modalTotal" class="text-brand-cyan"></strong>
+            </div>
+            <button id="closeModal" class="mt-6 w-full py-3.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold transition-colors">
+                U redu
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        const bundles = {
+            "1": {
+                price: "1.990 RSD",
+                label: "1 komad",
+                shipping: "+ standardna dostava"
+            },
+            "2": {
+                price: "3.600 RSD",
+                label: "2 komada",
+                shipping: "Besplatna dostava uključena!"
+            }
+        };
+
+        let selectedBundle = "1";
+        const bundleCards = document.querySelectorAll('.bundle-card');
+        const totalPriceEl = document.getElementById('totalPrice');
+        const shippingNoteEl = document.getElementById('shippingNote');
+        const orderForm = document.getElementById('orderForm');
+        const successModal = document.getElementById('successModal');
+        const closeModalBtn = document.getElementById('closeModal');
+
+        function selectBundle(bundleId) {
+            selectedBundle = bundleId;
+            bundleCards.forEach(card => {
+                const isSelected = card.dataset.bundle === bundleId;
+                const radio = card.querySelector('input[type="radio"]');
+                const dotContainer = card.querySelector('.radio-dot');
+                const dot = dotContainer.querySelector('span');
+
+                radio.checked = isSelected;
+                if (isSelected) {
+                    card.classList.remove('border-brand-border');
+                    card.classList.add(bundleId === "2" ? 'border-brand-cyan' : 'border-brand-orange');
+                    dotContainer.classList.remove('border-gray-600');
+                    dotContainer.classList.add(bundleId === "2" ? 'border-brand-cyan' : 'border-brand-orange');
+                    dot.classList.remove('bg-transparent');
+                    dot.classList.add(bundleId === "2" ? 'bg-brand-cyan' : 'bg-brand-orange');
+                } else {
+                    card.classList.remove('border-brand-orange', 'border-brand-cyan');
+                    card.classList.add('border-brand-border');
+                    dotContainer.classList.remove('border-brand-orange', 'border-brand-cyan');
+                    dotContainer.classList.add('border-gray-600');
+                    dot.classList.remove('bg-brand-orange', 'bg-brand-cyan');
+                    dot.classList.add('bg-transparent');
+                }
+            });
+
+            totalPriceEl.textContent = bundles[bundleId].price;
+            shippingNoteEl.textContent = bundles[bundleId].shipping;
+            if (bundleId === "2") {
+                shippingNoteEl.classList.remove('text-gray-500');
+                shippingNoteEl.classList.add('text-brand-cyan', 'font-semibold');
+            } else {
+                shippingNoteEl.classList.remove('text-brand-cyan', 'font-semibold');
+                shippingNoteEl.classList.add('text-gray-500');
+            }
+        }
+
+        // Klik na karticu paketa
+        bundleCards.forEach(card => {
+            card.addEventListener('click', () => {
+                selectBundle(card.dataset.bundle);
+            });
+        });
+
+        // Slanje forme i otvaranje modala (bez alert())
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const ime = document.getElementById('ime').value.trim();
+            const adresa = document.getElementById('adresa').value.trim();
+            const current = bundles[selectedBundle];
+
+            document.getElementById('modalName').textContent = ime;
+            document.getElementById('modalAddr').textContent = adresa;
+            document.getElementById('modalQty').textContent = current.label;
+            document.getElementById('modalTotal').textContent = current.price;
+
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+            orderForm.reset();
+            selectBundle("1");
+        });
+
+        // Zatvaranje modala
+        closeModalBtn.addEventListener('click', () => {
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+        });
+
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                successModal.classList.add('hidden');
+                successModal.classList.remove('flex');
+            }
+        });
+    </script>
+</body>
+</html>
